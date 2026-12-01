@@ -17,11 +17,11 @@ import logoMyanmarSurveyResearch from '@/images/logos/work/msr.svg'
 import logoCode2Lab from '@/images/logos/work/code2lab.svg'
 import logoMyanmarApexBank from '@/images/logos/work/mab.svg'
 import logoBrillar from '@/images/logos/work/brillar.svg'
-import image1 from '@/images/photos/coffee-shop.jpeg'
-import image2 from '@/images/photos/mfu-lake.jpeg'
-import image3 from '@/images/photos/me-and-mom-selfie.jpeg'
-import image4 from '@/images/photos/macbook-air.jpeg'
-import image5 from '@/images/photos/me-and-mom.jpeg'
+import image1 from '@/images/photos/mfu-lake.jpeg'
+import image2 from '@/images/photos/me-and-mom-selfie.jpeg'
+import image3 from '@/images/photos/coffee-shop.jpeg'
+import image4 from '@/images/photos/me-and-mom.jpeg'
+import image5 from '@/images/photos/macbook-air.jpeg'
 import { getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
 
@@ -137,8 +137,18 @@ function Role({ role }) {
 
   return (
     <li className="flex gap-4">
-      <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-        <Image src={role.logo} alt="" className="h-7 w-7" unoptimized />
+      <div
+        className={clsx(
+          'relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0',
+          role.lightBadge ? 'bg-white' : 'dark:bg-zinc-800',
+        )}
+      >
+        <Image
+          src={role.logo}
+          alt=""
+          className={clsx('h-7 w-7', role.lightBadge && 'object-contain')}
+          unoptimized
+        />
       </div>
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Group</dt>
@@ -206,9 +216,10 @@ function Resume() {
       group: 'Brillar',
       title: 'Test Automation Engineer',
       logo: logoBrillar,
+      lightBadge: true,
       start: 'Jun 2025',
       end: {
-        label: 'Present',
+        label: 'Nov 2025',
         dateTime: new Date().getFullYear().toString(),
       }
     },
@@ -216,6 +227,7 @@ function Resume() {
       group: 'Myanmar Apex Bank',
       title: 'System Engineer',
       logo: logoMyanmarApexBank,
+      lightBadge: true,
       start: 'Apr 2023',
       end: 'Sep 2024',
     },
@@ -223,6 +235,7 @@ function Resume() {
       group: 'Code2LAB',
       title: 'Ruby on Rails Developer',
       logo: logoCode2Lab,
+      lightBadge: true,
       start: 'Jun 2020',
       end: 'Oct 2020',
     },
@@ -230,6 +243,7 @@ function Resume() {
       group: 'Myanmar Survey Research',
       title: 'Web Developer (Internship)',
       logo: logoMyanmarSurveyResearch,
+      lightBadge: true,
       start: 'Dec 2015',
       end: 'Dec 2015',
     },
